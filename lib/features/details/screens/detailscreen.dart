@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rent_house/core/color/app_colors.dart';
 import 'package:rent_house/core/gen/assets.gen.dart';
+import 'package:rent_house/features/booking&payout/screens/create_booking_screen.dart';
 import 'package:rent_house/features/home/model/house_model.dart';
 import 'package:rent_house/utils/services/hive_service.dart';
 
@@ -143,9 +144,16 @@ class DetailScreen extends StatelessWidget {
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => CreateBookingScreen(house: house),
+                          ),
+                        );
+                      },
                       child: Text(
-                        'Book now',
+                        'Bron qilish',
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,

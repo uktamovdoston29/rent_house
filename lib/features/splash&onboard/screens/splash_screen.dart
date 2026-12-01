@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rent_house/core/color/app_colors.dart';
@@ -12,15 +13,20 @@ class SpalshScreen extends StatefulWidget {
 }
 
 class _SpalshScreenState extends State<SpalshScreen> {
+  @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 3), () {
+
+    Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => OnboardScreen()),
+        MaterialPageRoute(
+          builder: (context) => const OnboardScreen(),
+        ),
       );
     });
-    
   }
 
   @override

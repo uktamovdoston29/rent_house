@@ -6,6 +6,7 @@ import 'package:rent_house/core/color/app_colors.dart';
 import 'package:rent_house/core/gen/assets.gen.dart';
 import 'package:rent_house/features/home/cubit/cubit/home_cubit.dart';
 import 'package:rent_house/features/home/cubit/cubit/home_state.dart';
+import 'package:rent_house/features/home/screens/all_houses_screen.dart';
 import 'package:rent_house/features/home/widgets/nearby_house_widget.dart';
 import 'package:rent_house/features/home/widgets/recommended_house.dart';
 import 'package:rent_house/features/home/widgets/text_widget.dart';
@@ -211,7 +212,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const Spacer(),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AllHousesScreen(
+                            title: 'Tavsiya etilgan uylar',
+                          ),
+                        ),
+                      );
+                    },
                     child: Text(
                       'Barchasi',
                       style: GoogleFonts.inter(
@@ -245,7 +255,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         RecommendedHouses(data: state.houses),
                         const SizedBox(height: 24),
-                        const TextsWidget(text: 'Yaqin-atrofda'),
+                        TextsWidget(
+                          text: 'Yaqin-atrofda',
+                          onSeeAll: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const AllHousesScreen(
+                                  title: 'Yaqin-atrofdagi uylar',
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                         const SizedBox(height: 16),
                         const NearbyHouses(),
                         const SizedBox(height: 30),
